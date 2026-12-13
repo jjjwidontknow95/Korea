@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>釜山三天怎麼走</title>
+<style>
+  :root{
+    --ink:#1f2328; --sub:#5b6470; --line:#e6e1d8; --bg:#fbf8f3; --card:#fff;
+    --d1:#e4572e; --d2:#2a9d8f; --d3:#3a6ea5; --d4:#8e6c8a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang TC","Noto Sans TC","Heiti TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.45}
+  .wrap{max-width:1500px;margin:0 auto;padding:28px 22px 40px}
+  h1{font-size:30px;margin:0 0 4px;letter-spacing:.5px}
+  .lead{color:var(--sub);margin:0 0 18px;font-size:15px}
+  .map{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 4px;margin-bottom:22px}
+  .map svg{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;padding:4px 10px 10px;font-size:14px;color:var(--sub)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:22px;height:5px;border-radius:3px;display:inline-block}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+  @media (max-width:1100px){.days{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.days{grid-template-columns:1fr}h1{font-size:24px}}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .day header{padding:12px 16px;color:#fff}
+  .day header b{font-size:20px}
+  .day header small{display:block;opacity:.92;font-size:13px}
+  .d1 header{background:var(--d1)} .d2 header{background:var(--d2)} .d3 header{background:var(--d3)} .d4 header{background:var(--d4)}
+  ol{list-style:none;margin:0;padding:8px 0}
+  li{display:grid;grid-template-columns:52px 30px 1fr;gap:6px;padding:7px 14px;align-items:start}
+  li.mv{background:#f6f3ee}
+  .t{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+  .ic{font-size:18px;text-align:center}
+  .w{font-size:15px}
+  .w em{font-style:normal;color:var(--sub);font-size:13px;display:block}
+  .w .tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:6px;margin-left:4px;vertical-align:1px}
+  .tag.book{background:#fde7e1;color:#b23a1b}
+  .tag.drink{background:#efe6f7;color:#6b3f8f}
+  .note{margin-top:18px;font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>釜山三天怎麼走 · 1/5–1/8</h1>
+  <p class="lead">住廣安里。灰底是移動（坐什麼車、多久），白底是要去的地方。🍺 是喝酒續攤。</p>
+
+  <div class="map">
+  <svg viewBox="20 130 980 330" role="img" aria-label="釜山路線示意圖：金海機場、甘川、南浦、草梁、影島、西面、廣安里、海雲台、尾浦、青沙浦">
+    <!-- sea -->
+    <path d="M0,470 L0,395 C120,385 220,410 300,380 C360,360 330,340 370,372 C410,400 430,360 470,330 C520,300 560,330 600,300 C640,272 690,292 740,262 C800,232 860,250 930,215 C960,200 985,190 1000,180 L1000,470 Z" fill="#dcebf5"/>
+    <text x="800" y="420" fill="#7aa7c7" font-size="22" letter-spacing="6">海</text>
+    <!-- Yeongdo island -->
+    <ellipse cx="430" cy="425" rx="52" ry="26" fill="#f3efe6" stroke="#d9d2c3"/>
+    <!-- routes -->
+    <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+      <!-- day1 red: airport -> gwangan -> gamcheon -> nampo -> gwangan -->
+      <path d="M80,200 C300,150 520,170 660,240" stroke="var(--d1)"/>
+      <path d="M660,240 C540,300 380,300 300,338" stroke="var(--d1)" stroke-dasharray="2 0"/>
+      <path d="M300,338 L378,352" stroke="var(--d1)"/>
+      <path d="M378,352 C470,320 560,300 660,246" stroke="var(--d1)" stroke-dasharray="10 8"/>
+      <!-- day2 teal: gwangan -> jagalchi -> choryang -> yeongdo -> gwangan -->
+      <path d="M660,232 C560,250 450,300 392,342" stroke="var(--d2)" stroke-dasharray="10 8"/>
+      <path d="M392,342 L432,288" stroke="var(--d2)" stroke-dasharray="10 8"/>
+      <path d="M432,288 C450,340 440,380 430,415" stroke="var(--d2)"/>
+      <path d="M430,415 C520,360 600,300 664,250" stroke="var(--d2)"/>
+      <!-- day3 blue: gwangan -> dongbaek -> haeundae -> mipo -> cheongsapo -> mipo -> gwangan -> seomyeon -->
+      <path d="M662,236 C700,240 735,236 760,232" stroke="var(--d3)"/>
+      <path d="M760,232 L820,224" stroke="var(--d3)"/>
+      <path d="M820,224 C850,214 870,212 895,204" stroke="var(--d3)" stroke-dasharray="3 7"/>
+      <path d="M895,198 C870,200 845,206 820,216" stroke="var(--d3)"/>
+      <path d="M820,226 C760,250 700,250 664,244" stroke="var(--d3)"/>
+      <path d="M660,236 C610,210 560,180 512,166" stroke="var(--d3)" stroke-dasharray="10 8"/>
+      <!-- day4 purple: gwangan -> busan station -->
+      <path d="M656,228 C580,230 500,250 436,282" stroke="var(--d4)" stroke-dasharray="1 9" stroke-width="7"/>
+    </g>
+    <!-- places -->
+    <g font-size="17" fill="#1f2328">
+      <circle cx="80" cy="200" r="9" fill="#fff" stroke="#1f2328" stroke-width="3"/><text x="48" y="182">✈️ 金海機場</text>
+      <circle cx="300" cy="338" r="8" fill="#fff" stroke="#1f2328" stroke-width="3"/><text x="214" y="328">甘川文化村</text>
+      <circle cx="380" cy="352" r="8" fill="#fff" stroke="#1f2328" stroke-width="3"/><text x="300" y="380">南浦·BIFF·札嘎其</text>
+      <circle cx="432" cy="286" r="8" fill="#fff" stroke="#1f2328" stroke-width="3"/><text x="356" y="270">草梁·釜山站🚄</text>
+      <circle cx="430" cy="418" r="8" fill="#fff" stroke="#1f2328" stroke-width="3"/><text x="488" y="432">影島 白淺灘·ARTE</text>
+      <circle cx="512" cy="166" r="8" fill="#fff" stroke="#1f2328" stroke-width="3"/><text x="476" y="148">西面 🍺</text>
+      <circle cx="662" cy="238" r="13" fill="#1f2328"/><text x="652" y="243" fill="#fff" font-size="14" font-weight="700">住</text><text x="590" y="290" font-weight="700">廣安里（住處）</text>
+      <circle cx="760" cy="232" r="8" fill="#fff" stroke="#1f2328" stroke-width="3"/><text x="700" y="275">冬柏島·海雲台</text>
+      <circle cx="820" cy="222" r="8" fill="#fff" stroke="#1f2328" stroke-width="3"/><text x="800" y="196">尾浦</text>
+      <circle cx="895" cy="202" r="8" fill="#fff" stroke="#1f2328" stroke-width="3"/><text x="880" y="180">青沙浦</text>
+    </g>
+    <text x="826" y="250" font-size="13" fill="#3a6ea5">去：海岸列車</text>
+    <text x="826" y="266" font-size="13" fill="#3a6ea5">回：天空膠囊</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--d1)"></i>1/5 抵達·甘川·南浦</span>
+    <span><i style="background:var(--d2)"></i>1/6 札嘎其·草梁·影島</span>
+    <span><i style="background:var(--d3)"></i>1/7 海雲台·青沙浦·西面</span>
+    <span><i style="background:var(--d4)"></i>1/8 去釜山站坐 KTX</span>
+    <span>實線＝計程車／走路　虛線＝地鐵</span>
+  </div>
+  </div>
+
+  <div class="days">
+    <section class="day d1">
+      <header><b>1/5（二）</b><small>Jw、Enoch、Stella</small></header>
+      <ol>
+        <li class="mv"><span class="t">07:25</span><span class="ic">✈️</span><span class="w">CI188 桃園 T1 → 金海<em>10:35 到，05:15 前到機場</em></span></li>
+        <li><span class="t">11:45</span><span class="ic">🙋</span><span class="w">機場等 Stella<em>CA129 從北京到</em></span></li>
+        <li class="mv"><span class="t">12:20</span><span class="ic">🚕</span><span class="w">機場 → 廣安里住處<em>約 30 分</em></span></li>
+        <li><span class="t">13:00</span><span class="ic">🍲</span><span class="w">水邊最高豬肉湯飯<em>廣安里海邊，24 小時</em></span></li>
+        <li class="mv"><span class="t">14:00</span><span class="ic">🚕</span><span class="w">廣安里 → 甘川<em>約 35 分</em></span></li>
+        <li><span class="t">14:30</span><span class="ic">🌈</span><span class="w">甘川文化村<em>逛 1 小時</em></span></li>
+        <li class="mv"><span class="t">15:30</span><span class="ic">🚕</span><span class="w">甘川 → BIFF 廣場<em>約 15 分</em></span></li>
+        <li><span class="t">15:45</span><span class="ic">🥞</span><span class="w">BIFF 糖餅、國際市場<em>路邊攤先問價再買</em></span></li>
+        <li><span class="t">17:15</span><span class="ic">🎄</span><span class="w">光復路聖誕燈樹</span></li>
+        <li><span class="t">18:00</span><span class="ic">🥟</span><span class="w">18 號餛飩 晚餐<em>BIFF 廣場上，1948 年老店</em></span></li>
+        <li class="mv"><span class="t">19:15</span><span class="ic">🚇</span><span class="w">南浦 → 廣安<em>1 號線→西面轉 2 號線，約 45 分</em></span></li>
+        <li><span class="t">20:15</span><span class="ic">🍺</span><span class="w">BRONX 精釀<span class="tag drink">喝酒</span><em>週一～四暢飲 ₩20,900／2 小時</em></span></li>
+      </ol>
+    </section>
+
+    <section class="day d2">
+      <header><b>1/6（三）</b><small>Quinn 到，四個人</small></header>
+      <ol>
+        <li class="mv"><span class="t">11:15</span><span class="ic">🚇</span><span class="w">廣安 → 札嘎其<em>2 號線→西面轉 1 號線，約 40 分</em></span></li>
+        <li><span class="t">11:55</span><span class="ic">💱</span><span class="w">Money Box 換錢、逛札嘎其市場</span></li>
+        <li class="mv"><span class="t">12:40</span><span class="ic">🚇</span><span class="w">札嘎其 → 草梁<em>1 號線 4 站，約 10 分</em></span></li>
+        <li><span class="t">13:00</span><span class="ic">🍜</span><span class="w">JEONG JIT GAN 午餐<em>等 Quinn：機場坐計程車直接來，行李寄釜山站</em></span></li>
+        <li class="mv"><span class="t">14:15</span><span class="ic">🚕</span><span class="w">草梁 → 影島<em>約 20 分</em></span></li>
+        <li><span class="t">14:30</span><span class="ic">🌊</span><span class="w">白淺灘文化村<em>海岸步道、海蝕隧道</em></span></li>
+        <li class="mv"><span class="t">16:00</span><span class="ic">🚕</span><span class="w">→ ARTE MUSEUM<em>約 10 分</em></span></li>
+        <li><span class="t">16:10</span><span class="ic">✨</span><span class="w">ARTE MUSEUM 光影展</span></li>
+        <li class="mv"><span class="t">18:00</span><span class="ic">🚕</span><span class="w">影島 → 廣安里<em>約 30 分</em></span></li>
+        <li><span class="t">18:45</span><span class="ic">🥓</span><span class="w">Fujuin 烤豬肉<span class="tag book">要訂位</span><em>配燒酒</em></span></li>
+        <li><span class="t">20:15</span><span class="ic">🌉</span><span class="w">Millac 看廣安大橋</span></li>
+        <li><span class="t">21:00</span><span class="ic">🍺</span><span class="w">SÜDEN 精釀小酒吧<span class="tag drink">喝酒</span><em>或 볶는집 奶油烤魷魚配生啤</em></span></li>
+      </ol>
+    </section>
+
+    <section class="day d3">
+      <header><b>1/7（四）</b><small>四個人</small></header>
+      <ol>
+        <li class="mv"><span class="t">09:30</span><span class="ic">🚕</span><span class="w">廣安里 → 冬柏島<em>約 20 分</em></span></li>
+        <li><span class="t">09:50</span><span class="ic">🌲</span><span class="w">冬柏島海岸步道<em>繞一圈 1 小時</em></span></li>
+        <li><span class="t">11:00</span><span class="ic">🏖️</span><span class="w">海雲台海灘散步</span></li>
+        <li><span class="t">11:30</span><span class="ic">🍢</span><span class="w">海雲台市場 午餐<em>魚板、炒年糕在這裡吃</em></span></li>
+        <li><span class="t">13:00</span><span class="ic">☕</span><span class="w">海理團路</span></li>
+        <li class="mv"><span class="t">14:15</span><span class="ic">🚶</span><span class="w">走到尾浦站<em>約 20 分</em></span></li>
+        <li class="mv"><span class="t">14:30</span><span class="ic">🚃</span><span class="w">海岸列車 尾浦 → 青沙浦<span class="tag book">要買票</span><em>約 20 分</em></span></li>
+        <li><span class="t">15:00</span><span class="ic">🗼</span><span class="w">青沙浦雙子燈塔、甜甜圈、烤貝</span></li>
+        <li class="mv"><span class="t">16:30<br>或17:00</span><span class="ic">🚡</span><span class="w">天空膠囊 青沙浦 → 尾浦<span class="tag book">要買票</span><em>約 30 分，日落 17:27，坐左邊</em></span></li>
+        <li><span class="t">17:30</span><span class="ic">💡</span><span class="w">海雲台光之祭典<em>18:00 亮燈</em></span></li>
+        <li class="mv"><span class="t">19:00</span><span class="ic">🚕</span><span class="w">海雲台 → 廣安里<em>約 20 分</em></span></li>
+        <li><span class="t">19:20</span><span class="ic">🍣</span><span class="w">Salmon Brothers 晚餐</span></li>
+        <li class="mv"><span class="t">21:00</span><span class="ic">🚇</span><span class="w">廣安 → 西面<em>2 號線約 15 分</em></span></li>
+        <li><span class="t">21:15</span><span class="ic">🍸</span><span class="w">Thursday Party<span class="tag drink">喝酒</span><em>Olive Young 斜對面那家；明天早起別太晚</em></span></li>
+      </ol>
+    </section>
+
+    <section class="day d4">
+      <header><b>1/8（五）</b><small>去首爾</small></header>
+      <ol>
+        <li><span class="t">07:30</span><span class="ic">🧳</span><span class="w">退房</span></li>
+        <li class="mv"><span class="t">07:45</span><span class="ic">🚕</span><span class="w">廣安里 → 釜山站<em>兩台車或叫大型車，約 30 分</em></span></li>
+        <li class="mv"><span class="t">09:26</span><span class="ic">🚄</span><span class="w">KTX 釜山 → 首爾<span class="tag book">要買票</span><em>11:53 到</em></span></li>
+        <li><span class="t">12:30</span><span class="ic">🙋</span><span class="w">首爾站接 Catherine</span></li>
+      </ol>
+    </section>
+  </div>
+  <p class="note">時間是預估，交通時間以當天 Kakao T／Naver Map 為準。完整行程 → jwwonggg.github.io/Korea/</p>
+</div>
+</body>
+</html>
